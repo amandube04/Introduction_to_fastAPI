@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from sqlalchemy.dialects.postgresql.base import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,3 +18,8 @@ class PostRepository:
     async def get_blogs(self) -> list[Post]:
         result = await self.db.scalars(select(Post))
         return list(result.all())
+
+    async def get_blog_withID(self, post_id: UUID) -> Post | None:
+        return await self.db.get(
+            Post, post_id
+        )  # fetching primary key single record we should use get.
